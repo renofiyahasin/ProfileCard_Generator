@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Profile Studio | Profile Card Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Profile Studio home">
+        <span class="brand-mark">P</span>
+        <span>profile<span class="brand-light">studio</span></span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> YOUR PERSONAL SPACE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE INTRODUCTION GOES A LONG WAY</p>
+      <h1>Make your first<br><span>impression memorable.</span></h1>
+      <p class="intro-copy">Add your details, create your profile card, and let the world know a little more about you.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="form-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">STEP 01</p>
+            <h2>Your details</h2>
+          </div>
+          <span class="edit-icon" aria-hidden="true">✳</span>
+        </div>
+        <form method="POST" action="/" novalidate>
+          <label for="name">Full name <span>*</span></label>
+          <input id="name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="60" value="{{ request.form.get('name', '') }}" required>
+          <label for="bio">A little about you <span>*</span></label>
+          <textarea id="bio" name="bio" rows="4" maxlength="300" placeholder="What do you do? What are you passionate about?" required>{{ request.form.get('bio', '') }}</textarea>
+          <div class="field-meta"><span>Keep it short and genuine.</span><span id="bio-count">0 / 300</span></div>
+          <label for="image_url">Profile image URL <small>OPTIONAL</small></label>
+          <input id="image_url" name="image_url" type="url" placeholder="https://example.com/your-photo.jpg" value="{{ request.form.get('image_url', '') }}">
+          <p class="input-hint">Paste a direct image link. No image? We'll use your initial.</p>
+          {% if error %}
+            <div class="error-message" role="alert">{{ error }}</div>
+          {% endif %}
+          <button class="generate-button" type="submit">Generate profile card <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span aria-hidden="true">◇</span> Your details are used only to generate this card.</p>
+        </form>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-heading">
+          <div>
+            <p class="step-label">STEP 02</p>
+            <h2>Your profile card</h2>
+          </div>
+          <span class="live-label"><span></span> PREVIEW</span>
+        </div>
+        <div class="preview-stage">
+          {% if profile %}
+            <article class="profile-card">
+              <div class="card-topline"><span class="mini-brand">P / STUDIO</span><span class="card-index">PROFILE&nbsp; 001</span></div>
+              <div class="avatar-wrap">
+                {% if profile.image_url %}
+                  <img class="profile-image" src="{{ profile.image_url }}" alt="Profile photo of {{ profile.name }}" data-initial="{{ profile.initial }}">
+                  <div class="avatar-fallback" hidden>{{ profile.initial }}</div>
+                {% else %}
+                  <div class="avatar-fallback">{{ profile.initial }}</div>
+                {% endif %}
+              </div>
+              <p class="card-kicker">HELLO, I'M</p>
+              <h3>{{ profile.name }}</h3>
+              <p class="card-bio">{{ profile.bio }}</p>
+              <div class="card-bottom"><span>GET TO KNOW ME</span><span class="sparkle">✳</span></div>
+            </article>
+            <p class="success-note"><span>✓</span> Your card is ready!</p>
+          {% else %}
+            <div class="empty-preview">
+              <div class="empty-orbit"><div class="empty-avatar">?</div><span class="orbit-star">✳</span></div>
+              <h3>Your story starts here.</h3>
+              <p>Fill in your details and your<br>personal profile card will appear.</p>
+              <span class="empty-bottom">MADE TO BE YOU&nbsp; ✦</span>
+            </div>
+          {% endif %}
+        </div>
+        <p class="preview-footnote">A simple card. A strong first impression.</p>
+      </div>
+    </section>
+    <footer><span>PROFILE STUDIO</span><span>DESIGNED FOR YOUR NEXT CHAPTER <b>✳</b></span></footer>
+  </main>
+</body>
+</html>
